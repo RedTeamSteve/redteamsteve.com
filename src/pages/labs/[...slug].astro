@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import { getLabs, fmtDate, pad } from '../../lib';
+
+export async function getStaticPaths() {
+  const labs = (await getLabs()).sort((a, b) => a.data.lab - b.data.lab);
+  return labs.map((lab, i) => ({
+    params: { slug: lab.id },
+    props: { lab, prev: labs[i - 1], next: labs[i + 1] },
+  }));
+}
+
+const { lab, prev, next } = Astro.props;
+const d = lab.data;
+const { Content, headings } = await render(lab);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={d.title} description={d.summary} type="article">
+  <div class="wrap page-head">
+    <div class="mono faint crumb"><a href="/labs/" class="faint">Labs</a> / Lab {pad(d.lab)}</div>
+    <h1>{d.title}</h1>
+    <div class="tags">
+      <span class="tag tag-accent">OWASP {d.owasp}</span>
+      {d.atlas && <span class="tag">MITRE ATLAS {d.atlas}</span>}
+      <span class="tag">{d.difficulty}</span>
+      <span class="tag">{fmtDate(d.date)}</span>
+      {d.updated && <span class="tag">Updated {fmtDate(d.updated)}</span>}
+      {d.draft && <span class="tag tag-accent">DRAFT</span>}
+    </div>
+  </div>
+
+  <div class="wrap media">
+    <div class="video">
+      {d.youtube
+        ? <YouTube id={d.youtube} title={d.title} />
+        : <div class="card novideo mono faint">Video coming soon</div>}
+    </div>
+    <div class="links">
+      {d.repo && <a class="card link" href={d.repo}><span class="eyebrow">GITHUB</span><span>Clone the lab →</span></a>}
+      {d.youtube && <a class="card link" href={`https://www.youtube.com/watch?v=${d.youtube}`}><span class="eyebrow">YOUTUBE</span><span>Watch on YouTube →</span></a>}
+      {d.downloads.map((dl) => <a class="card link" href={dl.href}><span class="eyebrow">DOWNLOAD</span><span>{dl.label} ↓</span></a>)}
+      {d.requirements && <p class="req muted">Requirements: {d.requirements}</p>}
+    </div>
+  </div>
+
+  <div class="wrap body">
+    {toc.length > 0 && (
+      <aside aria-label="On this page">
+        <div class="mono faint toc-h">ON THIS PAGE</div>
+        <nav class="toc">
+          <a href="#tldr">TL;DR</a>
+          {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      </aside>
+    )}
+    <article class="prose">
+      <div class="card tldr" id="tldr">
+        <div class="eyebrow">TL;DR</div>
+        <p>{d.summary}</p>
+      </div>
+      <Content />
+      <nav class="pager" aria-label="More labs">
+        {prev ? <a href={`/labs/${prev.id}/`}>← Lab {pad(prev.data.lab)}</a> : <span />}
+        {next && <a href={`/labs/${next.id}/`}>Lab {pad(next.data.lab)} →</a>}
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .crumb { font-size: 13px; }
+  h1 { max-width: 900px; }
+  .tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .media { padding-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; }
+  .video { flex: 999 1 640px; min-width: 0; }
+  .novideo { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+  .links { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .link { padding: 18px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px; font-weight: 500; }
+  .link .eyebrow { font-size: 12px; }
+  .link:hover { border-color: var(--line-2); }
+  .req { margin: 0; padding: 18px; border: 1px dashed var(--line-2); border-radius: 8px; font-size: 14px; }
+  .body { padding-top: 56px; display: flex; flex-wrap: wrap; gap: 56px; }
+  aside { flex: 1 1 220px; min-width: 0; }
+  .toc-h { font-size: 12px; margin-bottom: 12px; }
+  .toc { display: flex; flex-direction: column; gap: 6px; font-size: 15px; position: sticky; top: 24px; }
+  .toc a { padding-block: 4px; }
+  article { flex: 999 1 640px; min-width: 0; max-width: 760px; }
+  .tldr { padding: 22px 24px; margin-bottom: 8px; }
+  .tldr p { margin: 6px 0 0; }
+  .pager { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+  .pager a { text-decoration: none; color: var(--heading); }
+  @media (max-width: 900px) { .toc { position: static; } }
+</style>

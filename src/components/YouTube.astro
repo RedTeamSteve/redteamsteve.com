@@ -1,0 +1,21 @@
+---
+// Click-to-play facade: no YouTube scripts or cookies load until the visitor presses play.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<div class="yt" data-yt={id} data-title={title}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360">
+  <button type="button" class="yt-play" aria-label={`Play video: ${title}`}>
+    <svg viewBox="0 0 68 48" width="68" height="48" aria-hidden="true"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.7C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff5a5f"/><path d="M45 24 27 14v20z" fill="#0e0f12"/></svg>
+  </button>
+  <noscript><a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></noscript>
+</div>
+<script is:inline src="/js/yt.js" defer></script>
+
+<style>
+  .yt { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .yt-play { position: absolute; inset: 0; margin: auto; width: 96px; height: 72px; background: none; border: 0; cursor: pointer; }
+  .yt:hover img { opacity: 1; }
+  .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>

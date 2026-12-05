@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { tools: CollectionEntry<'toolkit'>[] }
+const { tools } = Astro.props;
+---
+<div class="tools">
+  {tools.map((t) => (
+    <a class="card tool" href={t.data.href}>
+      <span>
+        <span class="name">{t.data.name}{t.data.draft && ' (draft)'}</span>
+        <span class="kind faint">{t.data.kind}</span>
+      </span>
+      <span class="fmt mono">{t.data.format} ↓</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .tools { display: flex; flex-direction: column; gap: 14px; }
+  .tool { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 8px; }
+  .tool:hover { border-color: var(--line-2); }
+  .name { display: block; color: var(--heading); font-weight: 500; }
+  .kind { font-size: 13px; }
+  .fmt { font-size: 13px; color: var(--accent); white-space: nowrap; }
+</style>

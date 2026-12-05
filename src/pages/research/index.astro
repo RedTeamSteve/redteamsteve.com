@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib';
+const posts = await getPosts();
+---
+<Base title="Research & notes" description="Research, analysis and notes on AI red teaming and LLM security.">
+  <div class="wrap page-head">
+    <p class="eyebrow">RESEARCH</p>
+    <h1>Research &amp; notes</h1>
+    <p>Longer-form thinking on AI security: attack techniques, how defences hold up, and how to report findings that get fixed.</p>
+  </div>
+  <div class="wrap list">
+    {posts.length ? <PostList posts={posts} /> : <p class="empty">Posts are on the way.</p>}
+  </div>
+</Base>
+<style>.list { margin-top: 32px; max-width: 860px; }</style>

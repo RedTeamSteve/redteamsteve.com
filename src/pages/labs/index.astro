@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import LabCard from '../../components/LabCard.astro';
+import { getLabs } from '../../lib';
+import { site } from '../../site.config';
+
+const labs = await getLabs();
+const risks = [...new Set(labs.map((l) => l.data.owasp))].sort();
+---
+<Base title="Labs" description="Hands-on AI red teaming labs: each with a video demo, a reproducible environment on GitHub, and a remediation write-up.">
+  <div class="wrap page-head">
+    <p class="eyebrow">LABS</p>
+    <h1>Attack it. Fix it. Prove it.</h1>
+    <p>Each lab breaks a realistic LLM application, explains why the attack works, and retests the fix. The environments are on <a href={site.links.labsRepo}>GitHub</a> so you can run them yourself.</p>
+  </div>
+  <div class="wrap">
+    {risks.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter by OWASP LLM risk">
+        <button type="button" class="tag" data-filter="all" aria-pressed="true">All</button>
+        {risks.map((r) => <button type="button" class="tag" data-filter={r} aria-pressed="false">{r}</button>)}
+      </div>
+    )}
+    {labs.length
+      ? <div class="grid">{labs.map((l) => <div data-owasp={l.data.owasp}><LabCard lab={l} /></div>)}</div>
+      : <p class="empty">The first lab is in production. Check back soon.</p>}
+  </div>
+  <script is:inline src="/js/filter.js" defer></script>
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0; }
+  .filters button { background: none; cursor: pointer; min-height: 36px; padding: 6px 14px; }
+  .filters button[aria-pressed='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .grid > div { display: flex; }
+  .grid > div > :global(a) { flex: 1; }
+</style>

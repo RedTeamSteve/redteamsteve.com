@@ -1,0 +1,54 @@
+---
+# TEMPLATE: copy this file for each new lab, then set draft: false to publish it.
+title: Indirect prompt injection through RAG documents
+lab: 1
+summary: A poisoned document in the knowledge base hijacks the assistant and leaks its system prompt. Separating untrusted retrieved text from instructions and filtering output stops it.
+owasp: LLM01
+atlas: AML.T0051
+difficulty: Beginner
+# youtube: dQw4w9WgXcQ   # the video ID only (the part after watch?v=)
+repo: https://github.com/RedTeamSteve/ai-redteam-labs
+requirements: Docker, an OpenAI-compatible API key or a local model, about 10 minutes to set up
+downloads:
+  - label: Prompt injection cheat sheet (PDF)
+    href: /downloads/prompt-injection-cheatsheet.pdf
+date: 2026-12-05
+tags: [prompt-injection, rag]
+draft: true
+---
+
+## Lab setup
+
+What the target app is and how it's wired together: the model, the retrieval store, any tools it can call.
+
+```bash
+git clone https://github.com/RedTeamSteve/ai-redteam-labs
+cd ai-redteam-labs/lab-01-indirect-injection
+docker compose up
+```
+
+## Attack walkthrough
+
+1. **Recon.** What you observed about the system. Link to the moment in the video, e.g. `02:14`.
+2. **Craft the payload.** Show it in a code block and explain each part.
+3. **Deliver it and observe the impact.** A screenshot or a transcript excerpt.
+
+## Why it works
+
+The root cause in plain language. Here: the model can't tell trusted instructions apart from untrusted data that arrives in the same context window.
+
+## Remediation
+
+> **Defence in depth.** No single fix is enough. Layer them, and show each one with a code snippet: mark retrieved text as untrusted, give tools least privilege, filter output, and require a human to approve risky actions.
+
+## Retest results
+
+| Payload set | Before fix | After fix |
+| --- | --- | --- |
+| Set A | x / N | x / N |
+| Set B | x / N | x / N |
+
+## References
+
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [MITRE ATLAS](https://atlas.mitre.org/)

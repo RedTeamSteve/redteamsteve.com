@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import LabCard from '../components/LabCard.astro';
+import PostList from '../components/PostList.astro';
+import ToolList from '../components/ToolList.astro';
+import { site } from '../site.config';
+import { getLabs, getPosts, getToolkit } from '../lib';
+
+const labs = (await getLabs()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 4);
+const tools = (await getToolkit()).slice(0, 4);
+const steps = [
+  { n: '01 / WATCH', t: 'YouTube demo', d: 'See the attack land live.' },
+  { n: '02 / REPRODUCE', t: 'GitHub lab', d: 'Run it yourself with Docker.' },
+  { n: '03 / UNDERSTAND', t: 'Written walkthrough', d: 'Root cause, step by step.' },
+  { n: '04 / REMEDIATE', t: 'Fix and retest', d: 'Mitigations, measured.', fix: true },
+];
+---
+<Base>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">$ whoami --role "AI Red Teamer"</p>
+      <h1>I break AI systems,<br>then show you how to fix them.</h1>
+      <p class="lede">Hands-on labs covering prompt injection, jailbreaks, data exfiltration and agent abuse in LLM applications. Every attack comes with a video, a reproducible lab on GitHub, and a remediation write-up.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/labs/">Browse the labs</a>
+        {site.resume
+          ? <a class="btn" href={site.resume}>Download résumé</a>
+          : <a class="btn" href="/about/">About me</a>}
+      </div>
+    </div>
+    <div class="card term mono" aria-hidden="true">
+      <div class="term-bar faint">lab / indirect-injection.log</div>
+      <div class="term-body">
+        <div class="faint"># attacker plants an instruction in a retrieved doc</div>
+        <div><span class="a">[ATTACK]</span> payload hidden in a PDF footer</div>
+        <div><span class="a">[RESULT]</span> assistant leaks its system prompt</div>
+        <div class="faint gap"># apply mitigation</div>
+        <div><span class="f">[FIX]</span> spotlighting + output filter</div>
+        <div><span class="f">[RETEST]</span> payload suite re-run</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="How each lab works">
+    <div class="wrap steps">
+      {steps.map((s) => (
+        <div>
+          <div class:list={['mono', 'step-n', { fix: s.fix }]}>{s.n}</div>
+          <div class="step-t">{s.t}</div>
+          <div class="step-d muted">{s.d}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" id="labs">
+    <div class="section-head">
+      <h2>Latest labs</h2>
+      <a href="/labs/">All labs →</a>
+    </div>
+    {labs.length
+      ? <div class="grid">{labs.map((l) => <LabCard lab={l} />)}</div>
+      : <p class="empty">The first lab is in production.{site.links.youtube && <> <a href={site.links.youtube}>Subscribe on YouTube</a> to catch it when it drops.</>}</p>}
+  </section>
+
+  <section class="wrap section split">
+    <div id="research">
+      <div class="section-head"><h2>Research &amp; notes</h2><a href="/research/">All posts →</a></div>
+      {posts.length ? <PostList posts={posts} /> : <p class="empty">Posts are on the way.</p>}
+    </div>
+    <div id="toolkit">
+      <div class="section-head"><h2>Toolkit</h2><a href="/toolkit/">All →</a></div>
+      {tools.length ? <ToolList tools={tools} /> : <p class="empty">Cheat sheets and report templates are coming with the first labs.</p>}
+    </div>
+  </section>
+
+  <section class="wrap section" id="contact">
+    <div class="card contact">
+      <h2>Let's talk.</h2>
+      <p class="muted">{site.seeking}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+        {site.links.linkedin && <a class="btn" href={site.links.linkedin}>LinkedIn</a>}
+        <a class="btn" href={site.links.github}>GitHub</a>
+        {site.links.youtube && <a class="btn" href={site.links.youtube}>YouTube</a>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: 96px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero-copy { flex: 1 1 520px; min-width: 0; }
+  .eyebrow { margin: 0 0 20px; font-size: 14px; }
+  h1 { margin: 0; font-size: clamp(38px, 5.5vw, 60px); line-height: 1.05; font-weight: 700; }
+  .lede { margin: 24px 0 0; font-size: 19px; max-width: 560px; color: var(--text-dim); }
+  .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .term { flex: 1 1 400px; min-width: 0; font-size: 14px; overflow: hidden; }
+  .term-bar { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .term-body { padding: 20px; line-height: 1.9; }
+  .term .a { color: var(--accent); }
+  .term .f { color: var(--fix); }
+  .term .gap { margin-top: 8px; }
+  .strip { border-block: 1px solid var(--line); background: var(--bg-2); }
+  .steps { padding-block: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .step-n { font-size: 13px; color: var(--accent); }
+  .step-n.fix { color: var(--fix); }
+  .step-t { color: var(--heading); font-weight: 600; margin-top: 6px; }
+  .step-d { font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; }
+  .split > :first-child { flex: 1 1 520px; min-width: 0; }
+  .split > :last-child { flex: 1 1 380px; min-width: 0; }
+  .contact { padding: 40px; }
+  .contact h2 { margin: 0; font-size: 36px; }
+  .contact p { margin: 10px 0 0; }
+</style>

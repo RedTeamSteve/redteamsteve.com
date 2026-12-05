@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolList from '../components/ToolList.astro';
+import { getToolkit } from '../lib';
+const tools = await getToolkit();
+---
+<Base title="Toolkit" description="Free AI red teaming cheat sheets, report templates and checklists.">
+  <div class="wrap page-head">
+    <p class="eyebrow">TOOLKIT</p>
+    <h1>Cheat sheets &amp; templates</h1>
+    <p>The references and templates I use in my own testing, free to download and adapt.</p>
+  </div>
+  <div class="wrap list">
+    {tools.length ? <ToolList tools={tools} /> : <p class="empty">Cheat sheets and report templates are coming with the first labs.</p>}
+  </div>
+</Base>
+<style>.list { margin-top: 32px; max-width: 760px; }</style>

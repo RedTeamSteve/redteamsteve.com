@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pad } from '../lib';
+interface Props { lab: CollectionEntry<'labs'> }
+const { lab } = Astro.props;
+const d = lab.data;
+const thumb = d.youtube ? `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg` : null;
+---
+<a class="card lab-card" href={`/labs/${lab.id}/`}>
+  <div class="thumb">
+    {thumb
+      ? <img src={thumb} alt="" loading="lazy" width="480" height="360">
+      : <span class="mono faint">LAB {pad(d.lab)}</span>}
+  </div>
+  <div class="body">
+    <div class="tags">
+      <span class="tag tag-accent">{d.owasp}</span>
+      <span class="tag">{d.difficulty}</span>
+      {d.draft && <span class="tag">DRAFT</span>}
+    </div>
+    <h3>{d.title}</h3>
+    <p class="muted">{d.summary}</p>
+    <div class="meta mono faint">
+      {d.youtube && <span>Video</span>}
+      {d.repo && <span>Repo</span>}
+      <span>Write-up</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .lab-card { display: flex; flex-direction: column; overflow: hidden; color: var(--text); transition: border-color .15s; }
+  .lab-card:hover { border-color: var(--line-2); color: var(--text); }
+  .lab-card:hover h3 { color: var(--accent-hover); }
+  .thumb { aspect-ratio: 16 / 9; background: var(--panel-2); display: flex; align-items: center; justify-content: center; font-size: 13px; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  h3 { margin: 14px 0 8px; font-size: 20px; line-height: 1.3; }
+  p { margin: 0; font-size: 15px; }
+  .meta { margin-top: auto; padding-top: 16px; display: flex; gap: 18px; font-size: 13px; }
+</style>
