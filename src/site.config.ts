@@ -22,6 +22,6 @@ export const site = {
     github: 'https://github.com/RedTeamSteve',
     youtube: 'https://www.youtube.com/@RedTeamSteve',
     linkedin: 'https://www.linkedin.com/in/stephen-mull-424184130/',
-    labsRepo: 'https://github.com/RedTeamSteve/ai-redteam-labs',
+    labsRepo: 'https://github.com/RedTeamSteve/redteamsteve-labs',
   },
 };

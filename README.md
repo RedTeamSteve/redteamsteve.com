@@ -27,7 +27,7 @@ Everything personal (bio, email, links, résumé, headshot, certifications) live
 The file name becomes the URL (`src/content/labs/rag-injection.mdx` → `/labs/rag-injection/`).
 Anything with `draft: true` shows in `npm run dev` but not on the live site.
 
-**Publishing a lab:** record the video → push the lab to `ai-redteam-labs` → copy the lab template,
+**Publishing a lab:** record the video → push the lab to `redteamsteve-labs` → copy the lab template,
 set `youtube:` to the video ID and `repo:` to the lab folder → write it up → set `draft: false` → push.
 Then link the write-up and repo in the YouTube description.
 
