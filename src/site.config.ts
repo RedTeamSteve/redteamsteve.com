@@ -17,7 +17,7 @@ export const site = {
   certifications: ['PNPT', 'CompTIA Security+'],
   // Drop resume.pdf and headshot.jpg into /public, then set these to '/resume.pdf' and '/headshot.jpg'.
   resume: '',
-  headshot: '',
+  headshot: '/headshot.webp',
   links: {
     github: 'https://github.com/RedTeamSteve',
     youtube: 'https://www.youtube.com/@RedTeamSteve',
