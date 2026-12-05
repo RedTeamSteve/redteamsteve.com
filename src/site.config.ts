@@ -6,15 +6,15 @@ export const site = {
   description:
     'Hands-on AI red teaming: prompt injection, jailbreaks, data leakage and agent abuse in LLM applications. Each attack is shown on video, reproducible on GitHub, and written up with its remediation.',
   email: 'steve@redteamsteve.com',
-  // Short bio for the About page. Replace with your own words.
+  // Short bio for the About page, one string per paragraph.
   bio: [
-    'I find and fix security flaws in AI systems. My focus is adversarial testing of LLM applications: prompt injection, jailbreaks, sensitive data leakage, and agents with more power than they should have.',
-    'Every lab on this site starts as a YouTube video, ships as a reproducible environment on GitHub, and ends with a write-up of the root cause and a remediation that is retested, not assumed.',
+    "Hi, I'm Steve, and I hack AI systems.",
+    "I look for the ways generative AI, RAG, agentic and MCP-based applications can be tricked into doing things they shouldn't. Then I help the teams who build them close those gaps.",
+    'I came to AI security from penetration testing, where I tested networks, web applications, APIs and cloud environments. Before that, I served in the U.S. Army and Army National Guard and worked in IT support and financial services.',
+    'This site is where I share what I learn along the way: hands-on labs, research, and tools for anyone interested in breaking and securing AI.',
   ],
-  // Certifications or credentials. Leave the list empty to hide the line.
-  certifications: [] as string[],
-  // Frameworks you map your work to (shown as badges).
-  frameworks: ['OWASP Top 10 for LLM Applications', 'MITRE ATLAS', 'NIST AI RMF'],
+  // Certifications, shown as badges. Leave the list empty to hide them.
+  certifications: ['PNPT', 'CompTIA Security+'],
   // Drop resume.pdf and headshot.jpg into /public, then set these to '/resume.pdf' and '/headshot.jpg'.
   resume: '',
   headshot: '',
