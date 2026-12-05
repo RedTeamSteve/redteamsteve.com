@@ -6,8 +6,6 @@ export const site = {
   description:
     'Hands-on AI red teaming: prompt injection, jailbreaks, data leakage and agent abuse in LLM applications. Each attack is shown on video, reproducible on GitHub, and written up with its remediation.',
   email: 'steve@redteamsteve.com',
-  // The role you're looking for, shown in the contact section.
-  seeking: 'Open to AI red team, AI security and LLM security engineering roles.',
   // Short bio for the About page. Replace with your own words.
   bio: [
     'I find and fix security flaws in AI systems. My focus is adversarial testing of LLM applications: prompt injection, jailbreaks, sensitive data leakage, and agents with more power than they should have.',

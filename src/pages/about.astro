@@ -20,7 +20,6 @@ import { site } from '../site.config';
       <h2>Frameworks I map my work to</h2>
       <div class="tags">{site.frameworks.map((f) => <span class="tag">{f}</span>)}</div>
       <h2>Get in touch</h2>
-      <p class="muted">{site.seeking}</p>
       <div class="ctas">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
         {site.resume && <a class="btn" href={site.resume}>Résumé (PDF)</a>}
