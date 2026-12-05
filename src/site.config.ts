@@ -23,7 +23,7 @@ export const site = {
   links: {
     github: 'https://github.com/RedTeamSteve',
     youtube: '', // e.g. https://www.youtube.com/@yourchannel
-    linkedin: '', // e.g. https://www.linkedin.com/in/yourname
+    linkedin: 'https://www.linkedin.com/in/stephen-mull-424184130/',
     labsRepo: 'https://github.com/RedTeamSteve/ai-redteam-labs',
   },
 };
