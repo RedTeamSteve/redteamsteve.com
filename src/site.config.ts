@@ -20,7 +20,7 @@ export const site = {
   headshot: '',
   links: {
     github: 'https://github.com/RedTeamSteve',
-    youtube: '', // e.g. https://www.youtube.com/@yourchannel
+    youtube: 'https://www.youtube.com/@RedTeamSteve',
     linkedin: 'https://www.linkedin.com/in/stephen-mull-424184130/',
     labsRepo: 'https://github.com/RedTeamSteve/ai-redteam-labs',
   },
