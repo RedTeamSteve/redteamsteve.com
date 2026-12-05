@@ -1,18 +1,22 @@
 ---
 import '../styles/global.css';
 import { site } from '../site.config';
+import { getPosts, getToolkit } from '../lib';
 
 interface Props { title?: string; description?: string; type?: 'website' | 'article' }
 const { title, description = site.description, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | redteamsteve` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
+// Research and Toolkit only appear in the menu once they have published content.
+const hasPosts = (await getPosts()).length > 0;
+const hasTools = (await getToolkit()).length > 0;
 const nav = [
-  { href: '/labs/', label: 'Labs' },
-  { href: '/research/', label: 'Research' },
-  { href: '/toolkit/', label: 'Toolkit' },
-  { href: '/about/', label: 'About' },
-];
+  { href: '/labs/', label: 'Labs', show: true },
+  { href: '/research/', label: 'Research', show: hasPosts },
+  { href: '/toolkit/', label: 'Toolkit', show: hasTools },
+  { href: '/about/', label: 'About', show: true },
+].filter((n) => n.show);
 const year = new Date().getFullYear();
 ---
 <!doctype html>

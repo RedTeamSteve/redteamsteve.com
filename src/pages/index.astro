@@ -64,16 +64,22 @@ const steps = [
       : <p class="empty">The first lab is in production.{site.links.youtube && <> <a href={site.links.youtube}>Subscribe on YouTube</a> to catch it when it drops.</>}</p>}
   </section>
 
-  <section class="wrap section split">
-    <div id="research">
-      <div class="section-head"><h2>Research &amp; notes</h2><a href="/research/">All posts →</a></div>
-      {posts.length ? <PostList posts={posts} /> : <p class="empty">Posts are on the way.</p>}
-    </div>
-    <div id="toolkit">
-      <div class="section-head"><h2>Toolkit</h2><a href="/toolkit/">All →</a></div>
-      {tools.length ? <ToolList tools={tools} /> : <p class="empty">Cheat sheets and report templates are coming with the first labs.</p>}
-    </div>
-  </section>
+  {(posts.length > 0 || tools.length > 0) && (
+    <section class="wrap section split">
+      {posts.length > 0 && (
+        <div id="research">
+          <div class="section-head"><h2>Research &amp; notes</h2><a href="/research/">All posts →</a></div>
+          <PostList posts={posts} />
+        </div>
+      )}
+      {tools.length > 0 && (
+        <div id="toolkit">
+          <div class="section-head"><h2>Toolkit</h2><a href="/toolkit/">All →</a></div>
+          <ToolList tools={tools} />
+        </div>
+      )}
+    </section>
+  )}
 
   <section class="wrap section" id="contact">
     <div class="card contact">
@@ -109,8 +115,8 @@ const steps = [
   .step-d { font-size: 14px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
   .split { display: flex; flex-wrap: wrap; gap: 48px; }
-  .split > :first-child { flex: 1 1 520px; min-width: 0; }
-  .split > :last-child { flex: 1 1 380px; min-width: 0; }
+  #research { flex: 1 1 520px; min-width: 0; }
+  #toolkit { flex: 1 1 380px; min-width: 0; }
   .contact { padding: 40px; }
   .contact h2 { margin: 0; font-size: 36px; }
   .contact p { margin: 10px 0 0; }
