@@ -38,11 +38,13 @@ Then link the write-up and repo in the YouTube description.
 - `public/.well-known/security.txt`: update `Expires` before it lapses (yearly).
 - Fonts are self-hosted, and YouTube loads only when a visitor presses play (via youtube-nocookie.com).
 
-## Cloudflare Pages settings
+## Cloudflare hosting
+
+Hosted as a Cloudflare Worker serving static assets (config: [`wrangler.jsonc`](wrangler.jsonc)),
+built by Workers Builds on every push to `main`. `_headers` in `public/` is applied to every response.
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Astro |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `NODE_VERSION` = `22` |
